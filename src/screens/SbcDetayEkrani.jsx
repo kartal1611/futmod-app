@@ -158,30 +158,12 @@ export default function SbcDetayEkrani() {
               <PaylasIstatistik etiket="Yenilenme" deger={item.payload?.refreshesEvery || '-'} RENKLER={RENKLER} />
             </View>
 
-            {(item.payload?.priceCoins || item.payload?.totalCoinsCost) ? (
-              <View style={styles.paylasFiyatSatiri}>
-                {item.payload?.priceCoins ? (
-                  <View style={styles.paylasFiyatKutu}>
-                    <Text style={styles.paylasFiyatEtiket}>LİSTE FİYATI</Text>
-                    <Text style={[styles.paylasFiyatDeger, { color: RENKLER.vurgu }]}>{item.payload.priceCoins.toLocaleString('tr-TR')} points</Text>
-                  </View>
-                ) : null}
-                {item.payload?.totalCoinsCost ? (
-                  <View style={styles.paylasFiyatKutu}>
-                    <Text style={styles.paylasFiyatEtiket}>ŞARTLAR TOPLAMI</Text>
-                    <Text style={[styles.paylasFiyatDeger, { color: RENKLER.vurgu }]}>{item.payload.totalCoinsCost.toLocaleString('tr-TR')} points</Text>
-                  </View>
-                ) : null}
-              </View>
-            ) : null}
-
             {challenges.length > 0 ? (
               <View style={{ marginTop: 18, gap: 10 }}>
                 {challenges.map((c, i) => (
                   <View key={i} style={styles.paylasKadroKart}>
                     <View style={styles.paylasKadroBaslikSatiri}>
                       <Text style={styles.paylasKadroBaslik}>{c.title || `Kadro ${i + 1}`}</Text>
-                      {c.costCoins ? <Text style={[styles.paylasKadroMaliyet, { color: RENKLER.vurgu }]}>{c.costCoins.toLocaleString('tr-TR')} points</Text> : null}
                     </View>
                     {(c.requirements || []).map((req, j) => (
                       <Text key={j} style={styles.paylasSartMetin}>• {req}</Text>
@@ -222,18 +204,6 @@ export default function SbcDetayEkrani() {
               </View>
             ) : null}
 
-            {item.payload?.priceCoins ? (
-              <View style={styles.toplamMaliyetKutu}>
-                <Text style={styles.toplamMaliyetEtiket}>Liste Fiyatı</Text>
-                <Text style={styles.toplamMaliyetDeger}>{item.payload.priceCoins.toLocaleString('tr-TR')} points</Text>
-              </View>
-            ) : null}
-            {item.payload?.totalCoinsCost ? (
-              <View style={[styles.toplamMaliyetKutu, { marginTop: 8 }]}>
-                <Text style={styles.toplamMaliyetEtiket}>Kadro Şartlarının Toplamı</Text>
-                <Text style={styles.toplamMaliyetDeger}>{item.payload.totalCoinsCost.toLocaleString('tr-TR')} points</Text>
-              </View>
-            ) : null}
 
             {item.payload?.rewardPlayerFuttgId ? (
               <Pressable
@@ -257,7 +227,6 @@ export default function SbcDetayEkrani() {
           <View style={[ORTAK_STIL.kart, { marginBottom: 12 }]}>
             <View style={styles.kadroBaslikSatiri}>
               <Text style={styles.kadroBaslik}>{c.title || `Kadro ${index + 1}`}</Text>
-              {c.costCoins ? <Text style={styles.kadroMaliyet}>{c.costCoins.toLocaleString('tr-TR')} points</Text> : null}
             </View>
             {(c.requirements || []).map((req, i) => (
               <View key={i} style={styles.sartSatiri}>

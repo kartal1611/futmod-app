@@ -143,14 +143,6 @@ export default function OyuncuDetayEkrani() {
                 {d.rarity ? <Text style={styles.paylasRarity} numberOfLines={2}>{d.rarity}</Text> : null}
               </View>
             </View>
-            {(d.priceCoins || player.priceCoins) ? (
-              <View style={styles.paylasFiyatKutu}>
-                <Text style={styles.paylasFiyatEtiket}>GÜNCEL FİYAT</Text>
-                <Text style={[styles.paylasFiyatDeger, { color: RENKLER.vurgu }]}>
-                  {(d.priceCoins || player.priceCoins).toLocaleString('tr-TR')} coin
-                </Text>
-              </View>
-            ) : null}
             <View style={styles.paylasAltBilgiSatiri}>
               {(d.nation || d.club) ? <Text style={styles.paylasAltBilgi} numberOfLines={1}>{[d.nation, d.club].filter(Boolean).join(' · ')}</Text> : null}
               {d.accelerateType ? <Text style={styles.paylasAltBilgi}>AcceleRATE: {d.accelerateType}</Text> : null}
@@ -234,38 +226,6 @@ export default function OyuncuDetayEkrani() {
             {d.skillMoves ? <Ozellik etiket="Beceri" deger={`${d.skillMoves}★`} /> : null}
           </View>
 
-          {((d.priceCoins || player.priceCoins) || d.gradingScore) ? (
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
-              {(d.priceCoins || player.priceCoins) ? (
-                <View style={styles.fiyatKutu}>
-                  <Text style={styles.fiyatEtiket}>🪙 Fiyat</Text>
-                  <Text style={styles.fiyatDeger}>{(d.priceCoins || player.priceCoins).toLocaleString('tr-TR')} coin</Text>
-                </View>
-              ) : null}
-              {d.gradingScore ? (
-                <View style={styles.fiyatKutu}>
-                  <Text style={styles.fiyatEtiket}>💎 Puan</Text>
-                  <Text style={[styles.fiyatDeger, { color: RENKLER.vurgu2 }]}>{d.gradingScore.toLocaleString('tr-TR')}</Text>
-                </View>
-              ) : null}
-            </View>
-          ) : null}
-
-          {(d.priceCoins || player.priceCoins) ? (
-            <Pressable
-              onPress={fiyatTakibiDegistir}
-              disabled={fiyatTakipIslemde}
-              style={[styles.fiyatTakipButon, fiyatTakip ? styles.fiyatTakipButonAktif : null]}
-            >
-              {fiyatTakipIslemde ? (
-                <ActivityIndicator size="small" color={fiyatTakip ? RENKLER.bg : RENKLER.vurgu} />
-              ) : (
-                <Text style={[styles.fiyatTakipMetin, fiyatTakip ? { color: RENKLER.vurguUstu } : null]}>
-                  {fiyatTakip ? '🔔 Fiyat takipte' : '🔕 Fiyat takibi ekle'}
-                </Text>
-              )}
-            </Pressable>
-          ) : null}
         </View>
       </View>
 

@@ -121,7 +121,7 @@ export default function ForumKullaniciEkrani() {
                   <View style={styles.rutbeUst}>
                     <Text style={styles.rutbeAd}>🏅 {profil.badge}</Text>
                     <Text style={styles.rutbePuan}>
-                      {profil.nextRank ? `${profil.points} / ${profil.nextRank.min} puan · sonraki: ${profil.nextRank.label}` : `${profil.points} puan · en yüksek rütbe`}
+                      {profil.nextRank ? `${profil.points} / ${profil.nextRank.min} itibar · sonraki: ${profil.nextRank.label}` : `${profil.points} itibar · en yüksek rütbe`}
                     </Text>
                   </View>
                   {profil.nextRank ? (

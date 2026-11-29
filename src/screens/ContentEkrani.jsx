@@ -110,7 +110,6 @@ export default function ContentEkrani() {
                   {veri.newCards.map((k) => (
                     <Pressable key={k.futggId} onPress={() => router.push(`/oyuncular/${k.futggId}`)}>
                       <OyuncuKarti isim={k.name} nadirlik={k.rarity} rating={k.rating} pozisyon={k.position} genislik={104} />
-                      {k.priceCoins ? <Text style={styles.kartFiyat}>{k.priceCoins.toLocaleString('tr-TR')}</Text> : null}
                     </Pressable>
                   ))}
                 </ScrollView>

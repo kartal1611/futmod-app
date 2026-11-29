@@ -97,9 +97,6 @@ export default function SbcListEkrani() {
                     </View>
                     <Text style={styles.kartBaslik} numberOfLines={2}>{item.title}</Text>
                     {p.description ? <Text style={styles.aciklama} numberOfLines={2}>{p.description}</Text> : null}
-                    {p.priceCoins ? (
-                      <Text style={styles.maliyet}>{p.priceCoins.toLocaleString('tr-TR')} points</Text>
-                    ) : null}
                   </View>
                   <Text style={styles.ok}>›</Text>
                 </View>

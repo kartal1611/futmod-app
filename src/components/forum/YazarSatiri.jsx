@@ -17,7 +17,6 @@ export default function YazarSatiri({ ad, isAdmin, isModerator, isVip, isAffilia
     <View style={styles.satir}>
       <Text style={{ fontSize: boyut, fontWeight: '800', color: RENKLER.metin, flexShrink: 1 }} numberOfLines={1}>{ad}</Text>
       {rol ? pil(rol, RENKLER.vurgu, RENKLER.bg) : null}
-      {isVip ? pil('💎 VIP', VIP_RENGI, '#fff') : null}
       {isAffiliate ? pil('PARTNER', PARTNER_RENGI, '#06202a') : null}
       {rozet ? (
         <Text style={{ fontFamily: FONT.etiketItalik, fontSize: boyut - 0.5, letterSpacing: 0.5, color: RENKLER.metinUcuncul }} numberOfLines={1}>{rozet.toLocaleUpperCase('tr-TR')}</Text>
