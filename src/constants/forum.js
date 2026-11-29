@@ -4,7 +4,6 @@ export const FORUM_KATEGORILERI = [
   { key: 'genel', label: 'Genel', emoji: '💬' },
   { key: 'kadro', label: 'Kadro', emoji: '🧩' },
   { key: 'sbc-evo', label: 'SBC & Evrim', emoji: '🛡️' },
-  { key: 'market', label: 'Trade', emoji: '📈' },
   { key: 'oyuncu', label: 'Oyuncu', emoji: '⚽' },
   { key: 'taktik', label: 'Taktik', emoji: '🧠' },
   { key: 'leak', label: 'Leak', emoji: '👀' },
