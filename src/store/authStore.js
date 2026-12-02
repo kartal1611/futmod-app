@@ -66,10 +66,20 @@ export const useAuthStore = create((set, get) => ({
   adminLogin: async ({ email, password }) => {
     set({ error: null });
     try {
-      const data = await api.adminLogin({ email, password });
+      let data;
+      try {
+        data = await api.adminLogin({ email, password });
+      } catch (err) {
+        // Yönetici olmayan hesap: panel yerine normal üye olarak giriş yapılır.
+        if (err.status !== 403) throw err;
+        const ok = await get().login({ email, password });
+        if (ok) Alert.alert('Yönetim paneli', 'Bu hesabın yönetici yetkisi yok; normal üye olarak giriş yapıldı.');
+        return ok;
+      }
       await setTokens({ accessToken: data.accessToken, refreshToken: data.refreshToken });
       await setPanelMode('admin');
       set({ user: data.user, panelMode: 'admin' });
+      useModerationStore.getState().load();
       return true;
     } catch (err) {
       set({ error: err.message });
@@ -104,6 +114,12 @@ export const useAuthStore = create((set, get) => ({
   refreshUser: async () => {
     try {
       const data = await api.me();
+      // Yetkisi alınan admin panelde kalmasın.
+      if (get().panelMode === 'admin' && !data.user?.isAdmin) {
+        await setPanelMode('member');
+        set({ user: data.user, panelMode: 'member' });
+        return;
+      }
       set({ user: data.user });
     } catch { /* ignore — next natural refresh will catch up */ }
   },

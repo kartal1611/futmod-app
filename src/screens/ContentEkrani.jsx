@@ -109,7 +109,7 @@ export default function ContentEkrani() {
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
                   {veri.newCards.map((k) => (
                     <Pressable key={k.futggId} onPress={() => router.push(`/oyuncular/${k.futggId}`)}>
-                      <OyuncuKarti isim={k.name} nadirlik={k.rarity} rating={k.rating} pozisyon={k.position} genislik={104} />
+                      <OyuncuKarti fotoUrl={k.photo?.url} isim={k.name} nadirlik={k.rarity} rating={k.rating} pozisyon={k.position} genislik={104} />
                     </Pressable>
                   ))}
                 </ScrollView>

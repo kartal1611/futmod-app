@@ -53,6 +53,26 @@ export default function AdminKullanicilarSekmesi() {
     }
   };
 
+  // Tam admin: yönetim paneline girebilir. Onay sorulur.
+  const adminDegistir = () => {
+    const ver = !kullanici.isAdmin;
+    Alert.alert(ver ? 'Admin yap' : 'Adminliği kaldır', ver
+      ? `${kullanici.displayName} tam yönetici olsun mu? Yönetim paneline girebilir, üyeleri ve içerikleri yönetebilir.`
+      : `${kullanici.displayName} artık yönetim paneline giremeyecek. Emin misin?`, [
+      { text: 'Vazgeç', style: 'cancel' },
+      {
+        text: ver ? 'Admin yap' : 'Kaldır', style: ver ? 'default' : 'destructive', onPress: async () => {
+          try {
+            const data = await api.adminSetAdmin(kullanici.id, ver);
+            guncelle(data.user);
+          } catch (err) {
+            setMesaj(err.message);
+          }
+        },
+      },
+    ]);
+  };
+
   // E-posta servisi yok: şifresini unutan üyeye geçici şifre verilir, üye Profil'den değiştirir.
   const geciciSifre = () => {
     Alert.alert('Geçici şifre', `${kullanici.displayName} için yeni bir geçici şifre oluşturulsun mu? Eski şifresi çalışmaz olur ve tüm oturumları kapanır.`, [
@@ -120,6 +140,11 @@ export default function AdminKullanicilarSekmesi() {
           {kullanici.id !== benimId ? (
             <Pressable style={styles.ikincilButon} onPress={geciciSifre}>
               <Text style={styles.ikincilMetin}>🔑 Geçici şifre ver</Text>
+            </Pressable>
+          ) : null}
+          {kullanici.id !== benimId ? (
+            <Pressable style={[styles.ikincilButon, kullanici.isAdmin && { borderColor: RENKLER.vurgu }]} onPress={adminDegistir}>
+              <Text style={styles.ikincilMetin}>{kullanici.isAdmin ? 'Adminliği kaldır' : '👑 Admin yap (panel yetkisi)'}</Text>
             </Pressable>
           ) : null}
           {!kullanici.isAdmin ? (

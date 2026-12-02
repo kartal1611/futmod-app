@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, Image, StyleSheet } from 'react-native';
 import Svg, { Defs, LinearGradient, RadialGradient, Stop, Path, Circle } from 'react-native-svg';
 
 // FutChat'in kendi kartı: köşeleri kesik altıgen plaka, çift kenarlık ve
@@ -63,7 +63,7 @@ function kartAdi(isim) {
 }
 
 export default function OyuncuKarti({
-  rating, pozisyon, attrs, isim, nadirlik, ulke, weakFoot, skillMoves, genislik, style,
+  rating, pozisyon, attrs, isim, nadirlik, ulke, weakFoot, skillMoves, genislik, style, fotoUrl,
 }) {
   const palet = paletSec(nadirlik, rating);
   const o = genislik / 100;
@@ -96,12 +96,19 @@ export default function OyuncuKarti({
         <Path d="M6 92L52 6H72L6 118Z" fill={palet.isik} opacity={0.08} />
         <Path d={IC_KENAR} fill="none" stroke={palet.kenar} strokeWidth={0.6} opacity={0.65} />
         <Circle cx={57} cy={statGoster ? 40 : 46} r={30} fill="url(#hale)" />
-        <Path transform={statGoster ? 'translate(0,-6)' : undefined} d={SILUET} fill="url(#silu)" />
+        {fotoUrl ? null : <Path transform={statGoster ? 'translate(0,-6)' : undefined} d={SILUET} fill="url(#silu)" />}
       </Svg>
 
-      <Text style={{ position: 'absolute', top: statGoster ? '40%' : '47%', left: '26%', right: '14%', textAlign: 'center', color: palet.alt, opacity: 0.85, fontSize: 9 * o, fontWeight: '900', letterSpacing: 0.5 * o }}>
-        {basHarfler(isim)}
-      </Text>
+      {fotoUrl ? (
+        // Serbest lisanslı (Wikimedia Commons) gerçek fotoğraf; kaynak bilgisi detay ekranında.
+        <View style={{ position: 'absolute', top: statGoster ? '15%' : '15%', left: statGoster ? '35%' : '36%', right: statGoster ? '11%' : '9%', aspectRatio: statGoster ? 1.12 : 0.85, borderRadius: 5 * o, overflow: 'hidden', borderWidth: Math.max(1, 0.8 * o), borderColor: palet.kenar, backgroundColor: palet.alt }}>
+          <Image source={{ uri: fotoUrl }} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '145%' }} resizeMode="cover" accessibilityIgnoresInvertColors />
+        </View>
+      ) : (
+        <Text style={{ position: 'absolute', top: statGoster ? '40%' : '47%', left: '26%', right: '14%', textAlign: 'center', color: palet.alt, opacity: 0.85, fontSize: 9 * o, fontWeight: '900', letterSpacing: 0.5 * o }}>
+          {basHarfler(isim)}
+        </Text>
+      )}
 
       <View style={{ position: 'absolute', top: '8%', left: '10%', alignItems: 'center' }}>
         {rating != null ? <Text style={{ color: palet.metin, fontSize: 21 * o, lineHeight: 23 * o, fontWeight: '900' }}>{rating}</Text> : null}

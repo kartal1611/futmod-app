@@ -187,6 +187,7 @@ export const api = {
 
   // Admin panel
   adminFindUser: (email) => apiFetch(`/admin/users/${encodeURIComponent(email)}`),
+  adminSetAdmin: (id, isAdmin) => apiFetch(`/admin/users/${id}/admin`, { method: 'PUT', body: { isAdmin } }),
   adminSetRoles: (id, roles) => apiFetch(`/admin/users/${id}/roles`, { method: 'PUT', body: roles }),
   adminStats: () => apiFetch('/admin/stats'),
   adminUsers: (q = '') => apiFetch(`/admin/users${q ? `?q=${encodeURIComponent(q)}` : ''}`),

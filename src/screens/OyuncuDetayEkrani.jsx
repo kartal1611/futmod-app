@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, Pressable, ActivityIndicator, ScrollView, FlatList, StyleSheet } from 'react-native';
+import { View, Text, Pressable, ActivityIndicator, ScrollView, FlatList, StyleSheet, Linking } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -202,7 +202,7 @@ export default function OyuncuDetayEkrani() {
       </View>
 
       <View style={styles.ustBolum}>
-        <OyuncuKarti ulke={d.nation} nadirlik={d.rarity || player.rarity} rating={d.rating} pozisyon={d.mainPosition || player.position} attrs={attrs} isim={d.name || player.name} weakFoot={d.weakFoot} skillMoves={d.skillMoves} genislik={168} />
+        <OyuncuKarti fotoUrl={player.photo?.url} ulke={d.nation} nadirlik={d.rarity || player.rarity} rating={d.rating} pozisyon={d.mainPosition || player.position} attrs={attrs} isim={d.name || player.name} weakFoot={d.weakFoot} skillMoves={d.skillMoves} genislik={168} />
 
         <View style={styles.bilgiSutunu}>
           <View style={styles.rozetSatiri}>
@@ -229,6 +229,15 @@ export default function OyuncuDetayEkrani() {
         </View>
       </View>
 
+      {player.photo ? (
+        // CC lisansı gereği: fotoğrafçı, lisans ve kaynak gösterilir.
+        <Pressable onPress={() => Linking.openURL(player.photo.sourceUrl)} hitSlop={6} style={{ paddingHorizontal: 16, marginTop: 6 }}>
+          <Text style={{ fontSize: 11, color: RENKLER.metinUcuncul }} numberOfLines={2}>
+            Foto: {player.photo.author} · {player.photo.license} · Wikimedia Commons
+          </Text>
+        </Pressable>
+      ) : null}
+
       {versiyonlar.length > 0 ? (
         <View style={{ marginTop: 20 }}>
           <Text style={[styles.bolumBaslik, { paddingHorizontal: 16 }]}>Diğer Versiyonlar ({versiyonlar.length})</Text>
@@ -240,7 +249,7 @@ export default function OyuncuDetayEkrani() {
             keyExtractor={(v) => v.futggId}
             renderItem={({ item: v }) => (
               <Pressable onPress={() => router.push(`/oyuncular/${v.futggId}`)} style={styles.versKart}>
-                <OyuncuKarti isim={v.name} nadirlik={v.rarity} rating={v.rating} pozisyon={v.position} genislik={72} />
+                <OyuncuKarti fotoUrl={v.photo?.url} isim={v.name} nadirlik={v.rarity} rating={v.rating} pozisyon={v.position} genislik={72} />
                 <Text style={styles.versRating}>{v.rating} OVR</Text>
                 <Text style={styles.versRarity} numberOfLines={2}>{v.rarity || '-'}</Text>
               </Pressable>

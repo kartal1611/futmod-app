@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Tabs, useRouter, ThemeProvider, DarkTheme, DefaultTheme } from 'expo-router';
-import { View, Text, ActivityIndicator, StatusBar, Platform } from 'react-native';
+import { View, Text, ActivityIndicator, StatusBar, Platform, AppState } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { useAuthStore } from '../store/authStore';
 import { api } from '../services/api';
@@ -50,6 +50,16 @@ export function ErrorBoundary({ error, retry }) {
 
 export default function RootLayout() {
   const { user, panelMode, init } = useAuthStore();
+  const refreshUser = useAuthStore((s) => s.refreshUser);
+  const girisli = !!user;
+
+  // Admin/moderatör yetkisi sonradan verilebilir: uygulama öne her geldiğinde
+  // kullanıcı bilgisi tazelenir, yeniden giriş gerekmez.
+  useEffect(() => {
+    if (!girisli) return undefined;
+    const abone = AppState.addEventListener('change', (durum) => { if (durum === 'active') refreshUser(); });
+    return () => abone.remove();
+  }, [girisli, refreshUser]);
   const temaInit = useThemeStore((s) => s.init);
   const RENKLER = useRenkler();
   const router = useRouter();
