@@ -4,7 +4,7 @@
     "slug": "torunfc-app",
     "owner": "kartall",
     "privacy": "unlisted",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "orientation": "portrait",
     "scheme": "futmod",
     "userInterfaceStyle": "dark",
@@ -12,7 +12,7 @@
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0a0b0a"
+      "backgroundColor": "#000000"
     },
     "ios": {
       "supportsTablet": false,
@@ -25,7 +25,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0a0b0a"
+        "backgroundColor": "#000000"
       },
       "package": "com.futmod.app",
       "versionCode": 1,
@@ -44,7 +44,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0a0b0a",
+          "backgroundColor": "#000000",
           "image": "./assets/splash.png",
           "imageWidth": 200
         }
