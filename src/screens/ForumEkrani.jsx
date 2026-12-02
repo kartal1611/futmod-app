@@ -22,8 +22,8 @@ const TREND_SAYISI = 3;
 // Gündem bandı haber siteleri gibi kendi kendine döner.
 const GUNDEM_SURE_MS = 5000;
 const SIRALAMALAR = [
-  { key: 'hot', label: 'Sıcak' },
   { key: 'new', label: 'Yeni' },
+  { key: 'hot', label: 'Sıcak' },
   { key: 'top', label: 'En İyi' },
 ];
 
@@ -37,7 +37,7 @@ export default function ForumEkrani() {
   const blockedIds = useModerationStore((s) => s.blockedIds);
   const okunmamis = useBildirimStore((s) => s.okunmamis);
   const [kategori, setKategori] = useState(null);
-  const [siralama, setSiralama] = useState('hot');
+  const [siralama, setSiralama] = useState('new');
   const [basliklar, setBasliklar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [yenileniyor, setYenileniyor] = useState(false);
@@ -110,7 +110,7 @@ export default function ForumEkrani() {
   const kategoriler = [{ key: null, label: 'Tümü', emoji: '🏠' }, { key: TAKIP, label: 'Takip', emoji: '⭐' }, ...FORUM_KATEGORILERI];
   const gorunenler = basliklar.filter((b) => !blockedIds.includes(b.userId));
   // Gündem ve trend yalnız ana akışta anlamlı, filtre seçilince araya girmesin.
-  const anaAkis = !kategori && siralama === 'hot';
+  const anaAkis = !kategori && siralama !== 'top';
   // Yönetimin eklediği manşetler başta; kalan yerleri sıcak konular doldurur (en az bir tane).
   const mansetBasliklari = manset.map((m) => m.threadId).filter(Boolean);
   const gundem = anaAkis
