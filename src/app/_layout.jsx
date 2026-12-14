@@ -5,6 +5,7 @@ import * as Notifications from 'expo-notifications';
 import { useAuthStore } from '../store/authStore';
 import { api } from '../services/api';
 import { useThemeStore } from '../store/themeStore';
+import { useKanalStore } from '../store/kanalStore';
 import { useRenkler } from '../constants/theme';
 import NeonParilti from '../components/NeonParilti';
 import AltSekmeCubugu from '../components/nav/AltSekmeCubugu';
@@ -74,6 +75,7 @@ export default function RootLayout() {
     Promise.all([
       init(),
       temaInit(),
+      useKanalStore.getState().init(),
       SecureStore.getItemAsync(TANITIM_KEY).then((g) => setTanitimGoster(!g)).catch(() => {}),
     ]).finally(() => { if (!bitti) setReady(true); });
     // Hard safety net: never let a slow/stuck network call keep the app on
@@ -214,6 +216,7 @@ export default function RootLayout() {
         }}
       >
         <Tabs.Screen name="index" options={{ href: null }} />
+        <Tabs.Screen name="anasayfa" />
         <Tabs.Screen name="forum" />
         <Tabs.Screen name="content" />
         <Tabs.Screen name="bildirimler" />

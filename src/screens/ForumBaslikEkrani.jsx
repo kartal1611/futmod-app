@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { View, Text, FlatList, Image, TextInput, Pressable, ScrollView, Modal, KeyboardAvoidingView, Platform, ActivityIndicator, Alert, StyleSheet } from 'react-native';
+import { View, Text, FlatList, Image, TextInput, Pressable, ScrollView, KeyboardAvoidingView, Platform, ActivityIndicator, Alert, StyleSheet } from 'react-native';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthStore } from '../store/authStore';
@@ -12,13 +12,15 @@ import YazarSatiri from '../components/forum/YazarSatiri';
 import Avatar from '../components/forum/Avatar';
 import OyGrubu from '../components/forum/OyGrubu';
 import OyuncuKarti from '../components/OyuncuKarti';
+import GorselGoruntuleyici from '../components/GorselGoruntuleyici';
+import SecimModali from '../components/SecimModali';
 import { usePaylasAkisi } from '../hooks/usePaylasAkisi';
 import PaylasButonu from '../components/share/PaylasButonu';
 import PaylasAkisiModal from '../components/share/PaylasAkisiModal';
 import PaylasimKarti from '../components/share/PaylasimKarti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
-import { kategoriAdi, tamGorselUrl, zamanFormatla } from '../constants/forum';
+import { FORUM_KATEGORILERI, kategoriAdi, tamGorselUrl, zamanFormatla } from '../constants/forum';
 
 const STAT_ADI = { pace: 'Hız', shooting: 'Şut', passing: 'Pas', dribbling: 'Çeviklik', defending: 'Defans', physicality: 'Fizik' };
 
@@ -50,7 +52,7 @@ export default function ForumBaslikEkrani() {
   const [gonderiliyor, setGonderiliyor] = useState(false);
   const [yorumSirasi, setYorumSirasi] = useState('old');
   const [tamEkranGorsel, setTamEkranGorsel] = useState(null);
-  const [gorselYukleniyor, setGorselYukleniyor] = useState(false);
+  const [tasimaAcik, setTasimaAcik] = useState(false);
   const [oneriler, setOneriler] = useState([]);
   const kartRef = useRef(null);
   const girdiRef = useRef(null);
@@ -99,7 +101,7 @@ export default function ForumBaslikEkrani() {
   // Bildirimden soğuk açılışta geri gidilecek ekran olmayabilir.
   const geri = () => {
     if (router.canGoBack()) router.back();
-    else router.replace('/forum');
+    else router.replace('/anasayfa');
   };
 
   // Bu uçlar anketi döndürmez; ekrandaki anket korunur.
@@ -117,6 +119,10 @@ export default function ForumBaslikEkrani() {
   const kaydet = () => baslikGuncelle(() => api.forumSave(baslik.id, !baslik.saved), 'Kaydedilemedi');
   const sabitle = () => baslikGuncelle(() => api.forumPin(baslik.id, !baslik.isPinned), 'Sabitlenemedi');
   const kilitle = () => baslikGuncelle(() => api.forumLock(baslik.id, !baslik.isLocked), 'Kilitlenemedi');
+  const tasi = (kategori) => {
+    setTasimaAcik(false);
+    if (kategori !== baslik.category) baslikGuncelle(() => api.forumMove(baslik.id, kategori), 'Taşınamadı');
+  };
   // Başlığı forum ana sayfasındaki dönen banda ekler (yönetim panelinden sıralanır/kaldırılır).
   const mansetEkle = async () => {
     try {
@@ -281,21 +287,16 @@ export default function ForumBaslikEkrani() {
       </View>
       <PaylasAkisiModal akis={paylasAkisi} />
 
-      <Modal visible={!!tamEkranGorsel} transparent animationType="fade" onRequestClose={() => setTamEkranGorsel(null)}>
-        <Pressable onPress={() => setTamEkranGorsel(null)} style={styles.tamEkran} accessibilityRole="button" accessibilityLabel="Görseli kapat">
-          {tamEkranGorsel ? (
-            <Image
-              source={{ uri: tamEkranGorsel }}
-              style={{ width: '100%', height: '100%' }}
-              resizeMode="contain"
-              onLoadStart={() => setGorselYukleniyor(true)}
-              onLoadEnd={() => setGorselYukleniyor(false)}
-            />
-          ) : null}
-          {gorselYukleniyor ? <ActivityIndicator size="large" color="#ffffff" style={StyleSheet.absoluteFill} /> : null}
-          <Text style={styles.kapatIpucu}>Kapatmak için dokun</Text>
-        </Pressable>
-      </Modal>
+      <GorselGoruntuleyici urller={baslik.imageUrls.map(tamGorselUrl)} ilk={tamEkranGorsel} onKapat={() => setTamEkranGorsel(null)} />
+      <SecimModali
+        acik={tasimaAcik}
+        baslik="Konuyu taşı"
+        aciklama="Konu seçtiğin kanala geçer, yorumları ve oyları korunur."
+        secenekler={FORUM_KATEGORILERI}
+        secili={[baslik.category]}
+        onSec={tasi}
+        onKapat={() => setTasimaAcik(false)}
+      />
 
       {/* Görünmez, ekran dışı — sadece paylaşırken görsel olarak yakalanır. */}
       <View style={{ position: 'absolute', left: -9999, top: 0 }} collapsable={false}>
@@ -325,14 +326,14 @@ export default function ForumBaslikEkrani() {
             <Text style={styles.baslikMetin}>{baslik.title}</Text>
             {baslik.body ? <ForumMetin style={styles.govde}>{baslik.body}</ForumMetin> : null}
             {baslik.imageUrls.length === 1 ? (
-              <Pressable onPress={() => setTamEkranGorsel(tamGorselUrl(baslik.imageUrls[0]))}>
+              <Pressable onPress={() => setTamEkranGorsel(0)}>
                 <Image source={{ uri: tamGorselUrl(baslik.imageUrls[0]) }} style={styles.gorsel} resizeMode="contain" />
               </Pressable>
             ) : null}
             {baslik.imageUrls.length > 1 ? (
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }} style={{ marginTop: 12 }}>
-                {baslik.imageUrls.map((u) => (
-                  <Pressable key={u} onPress={() => setTamEkranGorsel(tamGorselUrl(u))}>
+                {baslik.imageUrls.map((u, i) => (
+                  <Pressable key={u} onPress={() => setTamEkranGorsel(i)}>
                     <Image source={{ uri: tamGorselUrl(u) }} style={styles.cokluGorsel} resizeMode="cover" />
                   </Pressable>
                 ))}
@@ -395,6 +396,9 @@ export default function ForumBaslikEkrani() {
                   </Pressable>
                   <Pressable onPress={kilitle} style={styles.eylemButon}>
                     <Text style={styles.eylemMetin}>{baslik.isLocked ? '🔓 Kilidi aç' : '🔒 Kilitle'}</Text>
+                  </Pressable>
+                  <Pressable onPress={() => setTasimaAcik(true)} style={styles.eylemButon}>
+                    <Text style={styles.eylemMetin}>📂 Taşı</Text>
                   </Pressable>
                   {user?.isAdmin ? (
                     <Pressable onPress={mansetEkle} style={styles.eylemButon}>
@@ -493,8 +497,6 @@ function olusturStyles(RENKLER) {
     ustKategori: { flex: 1, fontSize: 13, fontWeight: '700', color: RENKLER.vurgu2 },
     takipButon: { borderRadius: 10, borderWidth: 1, borderColor: RENKLER.ayrici, paddingHorizontal: 12, paddingVertical: 8 },
     takipMetin: { fontSize: 12.5, fontWeight: '700', color: RENKLER.metin },
-    tamEkran: { flex: 1, backgroundColor: 'rgba(0,0,0,0.95)' },
-    kapatIpucu: { position: 'absolute', bottom: 40, alignSelf: 'center', color: 'rgba(255,255,255,0.7)', fontSize: 13 },
     bos: { color: RENKLER.metinIkincil, textAlign: 'center', marginTop: 24 },
     baslikMetin: { fontSize: 21, fontWeight: '900', color: RENKLER.metin, lineHeight: 26 },
     yazarSatir: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 10 },

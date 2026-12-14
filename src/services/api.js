@@ -253,6 +253,7 @@ export const api = {
   forumSave: (id, saved) => apiFetch(`/forum/threads/${id}/save`, { method: 'PUT', body: { saved } }),
   forumPollVote: (id, optionId) => apiFetch(`/forum/threads/${id}/poll`, { method: 'POST', body: { optionId } }),
   forumPin: (id, pinned) => apiFetch(`/forum/threads/${id}/pin`, { method: 'PUT', body: { pinned } }),
+  forumMove: (id, category) => apiFetch(`/forum/threads/${id}/category`, { method: 'PUT', body: { category } }),
   forumLock: (id, locked) => apiFetch(`/forum/threads/${id}/lock`, { method: 'PUT', body: { locked } }),
   forumCommentVote: (commentId, value = 1) => apiFetch(`/forum/threads/comments/${commentId}/vote`, { method: 'POST', body: { value } }),
   forumUser: (id) => apiFetch(`/forum/threads/users/${id}`),

@@ -2,9 +2,11 @@ import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRenkler, FONT } from '../../constants/theme';
 import { ForumIkonu, ContentIkonu, BildirimIkonu, ProfilIkonu } from './TabIkonlari';
+import { EvIkonu } from './KanalIkonlari';
 
 // Yalnız bu rotalar çubukta görünür; diğerleri (index, sbc, evrimler, oyuncular) gizli.
 const SEKMELER = {
+  anasayfa: { etiket: 'ANA SAYFA', Ikon: EvIkonu },
   forum: { etiket: 'FORUM', Ikon: ForumIkonu },
   content: { etiket: 'İÇERİK', Ikon: ContentIkonu },
   bildirimler: { etiket: 'BİLDİRİM', Ikon: BildirimIkonu, rozetli: true },
@@ -62,10 +64,10 @@ export default function AltSekmeCubugu({ state, navigation, rozet = 0 }) {
 }
 
 const styles = StyleSheet.create({
-  cubuk: { flexDirection: 'row', gap: 8, paddingHorizontal: 14, paddingTop: 10, borderTopWidth: 1 },
+  cubuk: { flexDirection: 'row', gap: 6, paddingHorizontal: 12, paddingTop: 10, borderTopWidth: 1 },
   oge: { flex: 1, height: 52, borderWidth: 1, borderRadius: 3, alignItems: 'center', justifyContent: 'center', transform: [{ skewX: '-10deg' }] },
   duz: { alignItems: 'center', transform: [{ skewX: '10deg' }] },
-  etiket: { fontFamily: FONT.etiketItalik, fontSize: 12.5, letterSpacing: 1, marginTop: 1 },
+  etiket: { fontFamily: FONT.etiketItalik, fontSize: 12, letterSpacing: 0.4, marginTop: 1 },
   rozet: { position: 'absolute', top: -4, right: -10, minWidth: 16, height: 16, borderRadius: 8, paddingHorizontal: 3, alignItems: 'center', justifyContent: 'center' },
   rozetMetin: { color: '#fff', fontSize: 10, fontWeight: '800' },
 });

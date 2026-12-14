@@ -7,7 +7,8 @@ import NeonParilti from '../components/NeonParilti';
 import OyuncuKarti from '../components/OyuncuKarti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
-import { FORUM_KATEGORILERI, kategoriAdi } from '../constants/forum';
+import { FORUM_KATEGORILERI, kategoriAdi, vipGorebilir } from '../constants/forum';
+import { useAuthStore } from '../store/authStore';
 
 const MIN_BASLIK = 5;
 const MIN_SECENEK = 2;
@@ -33,8 +34,8 @@ export default function ForumYeniBaslikEkrani() {
   const params = useLocalSearchParams();
   const duzenleId = params.duzenle ? Number(params.duzenle) : null;
   const [tur, setTur] = useState('gonderi');
-  const [kategori, setKategori] = useState(params.kategori || 'genel');
-  const [kategoriAcik, setKategoriAcik] = useState(false);
+  const [kategori, setKategori] = useState(params.kategori || null);
+  const [kategoriAcik, setKategoriAcik] = useState(!params.kategori);
   const [baslik, setBaslik] = useState(params.baslikMetni || '');
   const [metin, setMetin] = useState('');
   const [gorseller, setGorseller] = useState([]);
@@ -47,6 +48,8 @@ export default function ForumYeniBaslikEkrani() {
   const [etiketMetin, setEtiketMetin] = useState('');
   const [bildirim, setBildirim] = useState(true);
   const anketAcik = tur === 'anket';
+  const user = useAuthStore((s) => s.user);
+  const secilebilir = FORUM_KATEGORILERI.filter((k) => k.key !== 'vip' || vipGorebilir(user));
 
   useEffect(() => {
     if (!duzenleId) return;
@@ -67,7 +70,7 @@ export default function ForumYeniBaslikEkrani() {
 
   const doluSecenekler = secenekler.map((s) => s.trim()).filter(Boolean);
   const anketHazir = !anketAcik || doluSecenekler.length >= MIN_SECENEK;
-  const hazir = baslik.trim().length >= MIN_BASLIK && anketHazir && !gonderiliyor;
+  const hazir = baslik.trim().length >= MIN_BASLIK && anketHazir && (duzenleId || kategori) && !gonderiliyor;
 
   const turSec = (t) => {
     setTur(t.key);
@@ -160,14 +163,14 @@ export default function ForumYeniBaslikEkrani() {
               ))}
             </View>
 
-            <Text style={styles.etiket}>Kategori</Text>
+            <Text style={styles.etiket}>Kanal</Text>
             <Pressable onPress={() => setKategoriAcik((v) => !v)} style={styles.secici}>
-              <Text style={styles.seciciMetin}>{kategoriAdi(kategori)}</Text>
+              <Text style={styles.seciciMetin}>{kategori ? kategoriAdi(kategori) : 'Kanal seç'}</Text>
               <Text style={styles.seciciOk}>{kategoriAcik ? '▴' : '▾'}</Text>
             </Pressable>
             {kategoriAcik ? (
               <View style={styles.kategoriSatiri}>
-                {FORUM_KATEGORILERI.map((k) => (
+                {secilebilir.map((k) => (
                   <Pressable
                     key={k.key}
                     onPress={() => { setKategori(k.key); setKategoriAcik(false); }}
