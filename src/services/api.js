@@ -228,6 +228,7 @@ export const api = {
   },
 
   updateDisplayName: (displayName) => apiFetch('/auth/display-name', { method: 'PUT', body: { displayName } }),
+  updateAvatar: (avatar) => apiFetch('/auth/avatar', { method: 'PUT', body: { avatar } }),
   acceptTerms: () => apiFetch('/auth/accept-terms', { method: 'POST' }),
   changePassword: (currentPassword, newPassword) => apiFetch('/auth/password', { method: 'PUT', body: { currentPassword, newPassword } }),
   deleteAccount: (password) => apiFetch('/auth/delete-account', { method: 'POST', body: { password } }),

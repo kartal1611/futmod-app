@@ -19,7 +19,7 @@ export default function BaslikKarti({ baslik: b, islemler }) {
   return (
     <KesikPanel onPress={() => router.push(`/forum/${b.id}`, { withAnchor: true })} onLongPress={() => menuAc(b)} vurgulu={b.isPinned} parilti={b.isPinned} style={styles.kart}>
       <View style={styles.ustSatir}>
-        <Avatar ad={b.authorName} yetkili={b.isAdmin || b.isModerator} />
+        <Avatar ad={b.authorName} avatar={b.authorAvatar} yetkili={b.isAdmin || b.isModerator} />
         <View style={{ flex: 1 }}>
           <View style={styles.yazarSatir}>
             <YazarSatiri ad={b.authorName} isAdmin={b.isAdmin} isModerator={b.isModerator} isVip={b.isVip} isAffiliate={b.isAffiliate} rozet={b.badge} />

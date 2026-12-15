@@ -315,7 +315,7 @@ export default function ForumBaslikEkrani() {
         ListHeaderComponent={(
           <View style={{ marginBottom: 8 }}>
             <Pressable onPress={() => router.push(`/forum/kullanici/${baslik.userId}`, { withAnchor: true })} hitSlop={6} style={styles.yazarSatir}>
-              <Avatar ad={baslik.authorName} yetkili={baslik.isAdmin || baslik.isModerator} />
+              <Avatar ad={baslik.authorName} avatar={baslik.authorAvatar} yetkili={baslik.isAdmin || baslik.isModerator} />
               <View style={{ flex: 1 }}>
                 <YazarSatiri ad={baslik.authorName} isAdmin={baslik.isAdmin} isModerator={baslik.isModerator} isVip={baslik.isVip} isAffiliate={baslik.isAffiliate} rozet={baslik.badge} />
                 <Text style={styles.zaman}>{zamanFormatla(baslik.createdAt)} · {kategoriAdi(baslik.category)}{baslik.editedAt ? ' · düzenlendi' : ''}</Text>
@@ -421,7 +421,7 @@ export default function ForumBaslikEkrani() {
             <Pressable onLongPress={() => yorumMenusu(y)} style={[styles.yorumKutu, y.parentId && styles.yanitKutu]}>
               <View style={styles.yorumUstSatir}>
                 <Pressable onPress={() => router.push(`/forum/kullanici/${y.userId}`, { withAnchor: true })} hitSlop={6} style={styles.yorumYazar}>
-                  <Avatar ad={y.authorName} boyut={28} yetkili={y.isAdmin || y.isModerator} />
+                  <Avatar ad={y.authorName} avatar={y.authorAvatar} boyut={28} yetkili={y.isAdmin || y.isModerator} />
                   <YazarSatiri ad={y.authorName} isAdmin={y.isAdmin} isModerator={y.isModerator} isVip={y.isVip} isAffiliate={y.isAffiliate} rozet={y.badge} />
                 </Pressable>
                 <Text style={styles.zaman}>{zamanFormatla(y.createdAt)}{y.editedAt ? ' · düzenlendi' : ''}</Text>

@@ -11,6 +11,7 @@ import NeonParilti from '../components/NeonParilti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
 import { useGeri } from '../hooks/useGeri';
+import Avatar from '../components/forum/Avatar';
 
 function katilimTarihi(iso) {
   if (!iso) return '';
@@ -116,7 +117,12 @@ export default function ForumKullaniciEkrani() {
           contentContainerStyle={{ padding: 16, gap: 10, paddingBottom: 32 }}
           ListHeaderComponent={(
             <View style={{ marginBottom: 8 }}>
-              <YazarSatiri ad={profil.name} isAdmin={profil.isAdmin} isModerator={profil.isModerator} isVip={profil.isVip} isAffiliate={profil.isAffiliate} rozet={profil.badge} boyut={21} />
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                <Avatar ad={profil.name} avatar={profil.avatar} boyut={52} yetkili={profil.isAdmin || profil.isModerator} />
+                <View style={{ flex: 1 }}>
+                  <YazarSatiri ad={profil.name} isAdmin={profil.isAdmin} isModerator={profil.isModerator} isVip={profil.isVip} isAffiliate={profil.isAffiliate} rozet={profil.badge} boyut={21} />
+                </View>
+              </View>
               <Text style={styles.katilim}>{katilimTarihi(profil.joinedAt)} tarihinde katıldı{profil.isBanned ? ' · Yasaklı' : ''}</Text>
               {profil.points != null ? (
                 <View style={styles.rutbe}>

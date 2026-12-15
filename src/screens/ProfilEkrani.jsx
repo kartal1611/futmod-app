@@ -5,6 +5,8 @@ import * as Notifications from 'expo-notifications';
 import { DESTEK_EPOSTA } from '../constants/contact';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthStore } from '../store/authStore';
+import Avatar from '../components/forum/Avatar';
+import { AVATARLAR } from '../constants/avatarlar';
 import { useThemeStore } from '../store/themeStore';
 import { api, setTokens } from '../services/api';
 import { useRenkler, useOrtakStil, VURGULAR, MODLAR, FONT } from '../constants/theme';
@@ -78,6 +80,20 @@ export default function ProfilEkrani() {
       Alert.alert('Hata', err.message || 'Bildirim izni ayarlanamadı (fiziksel cihaz/Expo Go gerekebilir).');
     } finally {
       setIslemde(false);
+    }
+  };
+
+  const [avatarKaydediliyor, setAvatarKaydediliyor] = useState(null);
+  const avatarSec = async (key) => {
+    if (avatarKaydediliyor || key === (user?.avatar ?? null)) return;
+    setAvatarKaydediliyor(key ?? 'harf');
+    try {
+      await api.updateAvatar(key);
+      await refreshUser();
+    } catch (err) {
+      Alert.alert('Avatar kaydedilemedi', err.message || 'Tekrar dene');
+    } finally {
+      setAvatarKaydediliyor(null);
     }
   };
 
@@ -155,7 +171,31 @@ export default function ProfilEkrani() {
       <Text style={styles.baslik}>PROFİL</Text>
 
       <View style={[ORTAK_STIL.kart, { marginTop: 16 }]}>
-        <Text style={styles.etiket}>E-posta</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 14 }}>
+          <Avatar ad={user?.displayName} avatar={user?.avatar} boyut={58} yetkili={user?.isAdmin || user?.isModerator} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.deger}>{user?.displayName || 'Üye'}</Text>
+            <Text style={styles.etiket}>Avatarını seç, forumda adının yanında görünür</Text>
+          </View>
+        </View>
+        <View style={styles.avatarIzgara}>
+          {[null, ...AVATARLAR.map((a) => a.key)].map((key) => {
+            const secili = (user?.avatar ?? null) === key;
+            return (
+              <Pressable
+                key={key ?? 'harf'}
+                onPress={() => avatarSec(key)}
+                style={[styles.avatarSecenek, { borderColor: secili ? RENKLER.vurgu : 'transparent', opacity: avatarKaydediliyor && avatarKaydediliyor !== (key ?? 'harf') ? 0.5 : 1 }]}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: secili }}
+                accessibilityLabel={key ? `Avatar ${key}` : 'Baş harfim'}
+              >
+                <Avatar ad={user?.displayName} avatar={key} boyut={44} />
+              </Pressable>
+            );
+          })}
+        </View>
+        <Text style={[styles.etiket, { marginTop: 14 }]}>E-posta</Text>
         <Text style={styles.deger}>{user?.email}</Text>
         <Text style={[styles.etiket, { marginTop: 12 }]}>Kullanıcı adı (forumda görünür)</Text>
         <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
@@ -338,6 +378,8 @@ function olusturStyles(RENKLER) {
   baslik: { fontFamily: FONT.dev, fontSize: 38, lineHeight: 40, color: RENKLER.metin, letterSpacing: 0.5 },
   bolumBaslik: { fontFamily: FONT.etiket, fontSize: 15, letterSpacing: 1.4, color: RENKLER.metinIkincil },
   etiket: { fontSize: 12, color: RENKLER.metinUcuncul },
+  avatarIzgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  avatarSecenek: { padding: 3, borderRadius: 28, borderWidth: 2 },
   deger: { fontSize: 16, color: RENKLER.metin, marginTop: 2, fontWeight: '600' },
   aciklama: { fontSize: 12, color: RENKLER.metinIkincil, marginTop: 2 },
   adminRozet: {
