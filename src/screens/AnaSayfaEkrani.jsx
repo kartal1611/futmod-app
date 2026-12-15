@@ -10,7 +10,7 @@ import { useBaslikIslemleri } from '../hooks/useBaslikIslemleri';
 import BaslikKarti from '../components/forum/BaslikKarti';
 import HaberSatiri from '../components/forum/HaberSatiri';
 import MansetBandi from '../components/forum/MansetBandi';
-import KanalAyarlari from '../components/forum/KanalAyarlari';
+import YanMenu from '../components/nav/YanMenu';
 import MarkaLogo from '../components/MarkaLogo';
 import NeonParilti from '../components/NeonParilti';
 import { AraIkonu, BildirimIkonu } from '../components/nav/TabIkonlari';
@@ -20,7 +20,7 @@ import { useRenkler, useOrtakStil, FONT } from '../constants/theme';
 import { FORUM_KATEGORILERI, kategoriAdi } from '../constants/forum';
 
 const SAYFA_BOYUTU = 20;
-const LEAK_SAYISI = 4;
+const LEAK_SAYISI = 1;
 const GUNCEL_SAYISI = 3;
 const ONE_CIKAN_SAYISI = 6;
 const KISAYOLLAR = ['leak', 'market', 'taktik', 'rehber', 'sbc-evo'];
@@ -61,7 +61,7 @@ export default function AnaSayfaEkrani() {
     api.banner().then((d) => guncelMi() && setManset(d.items || [])).catch(() => {});
     api.contentCenter().then((d) => guncelMi() && setOneCikan([...(d.totw || []).slice(0, 1), ...(d.promos || [])].slice(0, ONE_CIKAN_SAYISI))).catch(() => {});
     api.forumThreads({ sort: 'hot', limit: 10, exclude: haric }).then((d) => guncelMi() && setGuncel(d.items || [])).catch(() => {});
-    if (leakAcik) api.forumThreads({ sort: 'new', limit: 10, category: 'leak' }).then((d) => guncelMi() && setLeakler(d.items || [])).catch(() => {});
+    if (leakAcik) api.forumThreads({ sort: 'new', limit: 3, category: 'leak' }).then((d) => guncelMi() && setLeakler(d.items || [])).catch(() => {});
     try {
       const data = await api.forumThreads({ sort: 'new', limit: SAYFA_BOYUTU, exclude: haric });
       if (!guncelMi()) return;
@@ -198,7 +198,7 @@ export default function AnaSayfaEkrani() {
     <View style={ORTAK_STIL.ekran}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 8 }]}>
-        <Pressable onPress={() => setAyarAcik(true)} style={styles.ikonButon} accessibilityRole="button" accessibilityLabel="Kanalları düzenle">
+        <Pressable onPress={() => setAyarAcik(true)} style={styles.ikonButon} accessibilityRole="button" accessibilityLabel="Menü">
           <MenuIkonu renk={RENKLER.metin} boyut={27} />
         </Pressable>
         <View style={{ flex: 1 }}><MarkaLogo /></View>
@@ -223,7 +223,7 @@ export default function AnaSayfaEkrani() {
           renderItem={({ item }) => <BaslikKarti baslik={item} islemler={islemler} />}
         />
       )}
-      <KanalAyarlari acik={ayarAcik} onKapat={() => setAyarAcik(false)} />
+      <YanMenu acik={ayarAcik} onKapat={() => setAyarAcik(false)} />
     </View>
   );
 }
