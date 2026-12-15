@@ -6,7 +6,7 @@ import { DESTEK_EPOSTA } from '../constants/contact';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useAuthStore } from '../store/authStore';
 import Avatar from '../components/forum/Avatar';
-import { AVATARLAR } from '../constants/avatarlar';
+import { AVATARLAR, avatarKilidi } from '../constants/avatarlar';
 import { useThemeStore } from '../store/themeStore';
 import { api, setTokens } from '../services/api';
 import { useRenkler, useOrtakStil, VURGULAR, MODLAR, FONT } from '../constants/theme';
@@ -175,22 +175,25 @@ export default function ProfilEkrani() {
           <Avatar ad={user?.displayName} avatar={user?.avatar} boyut={58} yetkili={user?.isAdmin || user?.isModerator} />
           <View style={{ flex: 1 }}>
             <Text style={styles.deger}>{user?.displayName || 'Üye'}</Text>
-            <Text style={styles.etiket}>Avatarını seç, forumda adının yanında görünür</Text>
+            <Text style={styles.etiket}>Avatarını seç. Rütben yükseldikçe yenileri açılır.</Text>
           </View>
         </View>
         <View style={styles.avatarIzgara}>
-          {[null, ...AVATARLAR.map((a) => a.key)].map((key) => {
-            const secili = (user?.avatar ?? null) === key;
+          {[{ key: null, ad: 'Baş harfim' }, ...AVATARLAR].map((a) => {
+            const secili = (user?.avatar ?? null) === a.key;
+            const kilit = a.key ? avatarKilidi(a, user) : null;
             return (
               <Pressable
-                key={key ?? 'harf'}
-                onPress={() => avatarSec(key)}
-                style={[styles.avatarSecenek, { borderColor: secili ? RENKLER.vurgu : 'transparent', opacity: avatarKaydediliyor && avatarKaydediliyor !== (key ?? 'harf') ? 0.5 : 1 }]}
+                key={a.key ?? 'harf'}
+                onPress={() => (kilit ? Alert.alert('Kilitli avatar', kilit === 'Yönetici' ? 'Bu avatar yöneticilere özel.' : `${a.ad} ${kilit} rütbesinde açılır. Forumda aktif oldukça rütben yükselir.`) : avatarSec(a.key))}
+                style={[styles.avatarSecenek, { backgroundColor: RENKLER.bg2, borderColor: secili ? RENKLER.vurgu : RENKLER.ayrici, opacity: avatarKaydediliyor && avatarKaydediliyor !== (a.key ?? 'harf') ? 0.5 : 1 }]}
                 accessibilityRole="radio"
-                accessibilityState={{ checked: secili }}
-                accessibilityLabel={key ? `Avatar ${key}` : 'Baş harfim'}
+                accessibilityState={{ checked: secili, disabled: !!kilit }}
+                accessibilityLabel={kilit ? `${a.ad}, kilitli: ${kilit}` : a.ad}
               >
-                <Avatar ad={user?.displayName} avatar={key} boyut={44} />
+                <Avatar ad={user?.displayName} avatar={a.key} boyut={44} soluk={!!kilit} />
+                <Text style={[styles.avatarAd, { color: kilit ? RENKLER.metinUcuncul : RENKLER.metin }]} numberOfLines={1}>{a.ad}</Text>
+                <Text style={[styles.avatarKilit, { color: kilit ? RENKLER.metinUcuncul : 'transparent' }]} numberOfLines={1}>🔒 {kilit || '-'}</Text>
               </Pressable>
             );
           })}
@@ -378,8 +381,10 @@ function olusturStyles(RENKLER) {
   baslik: { fontFamily: FONT.dev, fontSize: 38, lineHeight: 40, color: RENKLER.metin, letterSpacing: 0.5 },
   bolumBaslik: { fontFamily: FONT.etiket, fontSize: 15, letterSpacing: 1.4, color: RENKLER.metinIkincil },
   etiket: { fontSize: 12, color: RENKLER.metinUcuncul },
-  avatarIzgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  avatarSecenek: { padding: 3, borderRadius: 28, borderWidth: 2 },
+  avatarIzgara: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  avatarSecenek: { width: '31.5%', alignItems: 'center', paddingVertical: 10, paddingHorizontal: 4, borderRadius: 12, borderWidth: 1.5 },
+  avatarAd: { fontSize: 12, fontWeight: '700', marginTop: 6 },
+  avatarKilit: { fontSize: 10.5, marginTop: 2 },
   deger: { fontSize: 16, color: RENKLER.metin, marginTop: 2, fontWeight: '600' },
   aciklama: { fontSize: 12, color: RENKLER.metinIkincil, marginTop: 2 },
   adminRozet: {
