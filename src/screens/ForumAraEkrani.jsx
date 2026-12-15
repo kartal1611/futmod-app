@@ -7,6 +7,7 @@ import BaslikKarti from '../components/forum/BaslikKarti';
 import NeonParilti from '../components/NeonParilti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
+import { useGeri } from '../hooks/useGeri';
 
 const MIN_ARAMA = 2;
 const BEKLEME_MS = 350;
@@ -17,6 +18,7 @@ export default function ForumAraEkrani() {
   const styles = olusturStyles(RENKLER);
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const geri = useGeri();
   const [metin, setMetin] = useState('');
   const [sonuclar, setSonuclar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(false);
@@ -55,7 +57,7 @@ export default function ForumAraEkrani() {
     <View style={ORTAK_STIL.ekran}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 12 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button" accessibilityLabel="Geri">
+        <Pressable onPress={geri} hitSlop={10} accessibilityRole="button" accessibilityLabel="Geri">
           <Text style={styles.baslik}>‹ Ara</Text>
         </Pressable>
         <TextInput

@@ -31,7 +31,11 @@ export default function AltSekmeCubugu({ state, navigation, rozet = 0 }) {
         const renk = odakli ? RENKLER.bg : RENKLER.metinUcuncul;
         const bas = () => {
           const olay = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-          if (!odakli && !olay.defaultPrevented) navigation.navigate(route.name, route.params);
+          if (olay.defaultPrevented) return;
+          // route.params son açılan detayı (ör. bir konu) taşır; onunla gidilirse sekme hep o detayda açılır.
+          if (!odakli) navigation.navigate(route.name);
+          // Açık sekmeye tekrar dokunmak sekmenin ana listesine döndürür.
+          else if (route.state?.type === 'stack' && route.state.index > 0) navigation.dispatch({ type: 'POP_TO_TOP', target: route.state.key });
         };
         const Ikon = sekme.Ikon;
         return (

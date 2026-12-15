@@ -13,6 +13,7 @@ import PaylasAkisiModal from '../components/share/PaylasAkisiModal';
 import PaylasimKarti from '../components/share/PaylasimKarti';
 import NeonParilti from '../components/NeonParilti';
 import IcerikIkon from '../components/IcerikIkon';
+import { useGeri } from '../hooks/useGeri';
 
 function zamanFormatla(iso) {
   if (!iso) return '';
@@ -30,6 +31,7 @@ export default function SbcDetayEkrani() {
   const ORTAK_STIL = useOrtakStil();
   const styles = olusturStyles(RENKLER);
   const router = useRouter();
+  const geri = useGeri();
   const insets = useSafeAreaInsets();
   const { user } = useAuthStore();
   const blockedIds = useModerationStore((s) => s.blockedIds);
@@ -116,7 +118,7 @@ export default function SbcDetayEkrani() {
     return (
       <View style={ORTAK_STIL.ekran}>
         <View style={[styles.ustBar, { paddingTop: insets.top + 12 }]}>
-          <Pressable onPress={() => router.back()} hitSlop={10}>
+          <Pressable onPress={geri} hitSlop={10}>
             <Text style={styles.geriOk}>‹</Text>
           </Pressable>
           <Text style={styles.baslik}>SBC</Text>
@@ -133,7 +135,7 @@ export default function SbcDetayEkrani() {
     <KeyboardAvoidingView style={ORTAK_STIL.ekran} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={insets.top}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 12 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10}>
+        <Pressable onPress={geri} hitSlop={10}>
           <Text style={styles.geriOk}>‹</Text>
         </Pressable>
         <Text style={styles.baslik} numberOfLines={1}>{item.title}</Text>

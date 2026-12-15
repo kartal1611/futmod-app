@@ -6,12 +6,14 @@ import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
 import NeonParilti from '../components/NeonParilti';
 import IcerikIkon from '../components/IcerikIkon';
+import { useGeri } from '../hooks/useGeri';
 
 export default function EvoDetayEkrani() {
   const RENKLER = useRenkler();
   const ORTAK_STIL = useOrtakStil();
   const styles = olusturStyles(RENKLER);
   const router = useRouter();
+  const geri = useGeri();
   const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams();
   const [item, setItem] = useState(null);
@@ -40,7 +42,7 @@ export default function EvoDetayEkrani() {
     return (
       <View style={ORTAK_STIL.ekran}>
         <View style={[styles.ustBar, { paddingTop: insets.top + 12 }]}>
-          <Pressable onPress={() => router.back()} hitSlop={10}>
+          <Pressable onPress={geri} hitSlop={10}>
             <Text style={styles.geriOk}>‹</Text>
           </Pressable>
           <Text style={styles.baslik}>Evrim</Text>
@@ -59,7 +61,7 @@ export default function EvoDetayEkrani() {
     <View style={ORTAK_STIL.ekran}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 12 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10}>
+        <Pressable onPress={geri} hitSlop={10}>
           <Text style={styles.geriOk}>‹</Text>
         </Pressable>
         <Text style={styles.baslik} numberOfLines={1}>{item.title}</Text>

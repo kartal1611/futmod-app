@@ -6,12 +6,14 @@ import { useContentStore, useContentItems } from '../store/contentStore';
 import { useRenkler, useOrtakStil } from '../constants/theme';
 import NeonParilti from '../components/NeonParilti';
 import IcerikIkon from '../components/IcerikIkon';
+import { useGeri } from '../hooks/useGeri';
 
 export default function EvoListEkrani() {
   const RENKLER = useRenkler();
   const ORTAK_STIL = useOrtakStil();
   const styles = olusturStyles(RENKLER);
   const router = useRouter();
+  const geri = useGeri();
   const insets = useSafeAreaInsets();
   const { loading, fetchFeed } = useContentStore();
   const items = useContentItems('evolution');
@@ -22,7 +24,7 @@ export default function EvoListEkrani() {
     <View style={ORTAK_STIL.ekran}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 12 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10}>
+        <Pressable onPress={geri} hitSlop={10}>
           <Text style={styles.geriOk}>‹</Text>
         </Pressable>
         <Text style={styles.baslik}>Evrimler 🧬</Text>

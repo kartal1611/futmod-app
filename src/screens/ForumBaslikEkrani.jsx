@@ -21,6 +21,7 @@ import PaylasimKarti from '../components/share/PaylasimKarti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
 import { FORUM_KATEGORILERI, kategoriAdi, tamGorselUrl, zamanFormatla } from '../constants/forum';
+import { useGeri } from '../hooks/useGeri';
 
 const STAT_ADI = { pace: 'Hız', shooting: 'Şut', passing: 'Pas', dribbling: 'Çeviklik', defending: 'Defans', physicality: 'Fizik' };
 
@@ -99,10 +100,7 @@ export default function ForumBaslikEkrani() {
   };
 
   // Bildirimden soğuk açılışta geri gidilecek ekran olmayabilir.
-  const geri = () => {
-    if (router.canGoBack()) router.back();
-    else router.replace('/anasayfa');
-  };
+  const geri = useGeri();
 
   // Bu uçlar anketi döndürmez; ekrandaki anket korunur.
   const baslikGuncelle = async (islem, hataMetni) => {
@@ -218,7 +216,7 @@ export default function ForumBaslikEkrani() {
     if (!benim && !yetkili) { sikayetMenusu(baslik, 'forum_thread', geri); return; }
     Alert.alert('Başlık', 'Ne yapmak istersin?', [
       { text: 'Vazgeç', style: 'cancel' },
-      ...(benim ? [{ text: 'Düzenle', onPress: () => router.push(`/forum/yeni?duzenle=${baslik.id}`) }] : []),
+      ...(benim ? [{ text: 'Düzenle', onPress: () => router.push(`/forum/yeni?duzenle=${baslik.id}`, { withAnchor: true }) }] : []),
       ...(!benim ? [{ text: 'Şikayet / Engelle', onPress: () => sikayetMenusu(baslik, 'forum_thread', geri) }] : []),
       { text: 'Sil', style: 'destructive', onPress: baslikSil },
     ]);
@@ -316,7 +314,7 @@ export default function ForumBaslikEkrani() {
         contentContainerStyle={{ padding: 16, gap: 8, paddingBottom: 16 }}
         ListHeaderComponent={(
           <View style={{ marginBottom: 8 }}>
-            <Pressable onPress={() => router.push(`/forum/kullanici/${baslik.userId}`)} hitSlop={6} style={styles.yazarSatir}>
+            <Pressable onPress={() => router.push(`/forum/kullanici/${baslik.userId}`, { withAnchor: true })} hitSlop={6} style={styles.yazarSatir}>
               <Avatar ad={baslik.authorName} yetkili={baslik.isAdmin || baslik.isModerator} />
               <View style={{ flex: 1 }}>
                 <YazarSatiri ad={baslik.authorName} isAdmin={baslik.isAdmin} isModerator={baslik.isModerator} isVip={baslik.isVip} isAffiliate={baslik.isAffiliate} rozet={baslik.badge} />
@@ -422,7 +420,7 @@ export default function ForumBaslikEkrani() {
           return (
             <Pressable onLongPress={() => yorumMenusu(y)} style={[styles.yorumKutu, y.parentId && styles.yanitKutu]}>
               <View style={styles.yorumUstSatir}>
-                <Pressable onPress={() => router.push(`/forum/kullanici/${y.userId}`)} hitSlop={6} style={styles.yorumYazar}>
+                <Pressable onPress={() => router.push(`/forum/kullanici/${y.userId}`, { withAnchor: true })} hitSlop={6} style={styles.yorumYazar}>
                   <Avatar ad={y.authorName} boyut={28} yetkili={y.isAdmin || y.isModerator} />
                   <YazarSatiri ad={y.authorName} isAdmin={y.isAdmin} isModerator={y.isModerator} isVip={y.isVip} isAffiliate={y.isAffiliate} rozet={y.badge} />
                 </Pressable>

@@ -6,6 +6,7 @@ import { useModerationStore } from '../store/moderationStore';
 import NeonParilti from '../components/NeonParilti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
+import { useGeri } from '../hooks/useGeri';
 
 export default function ForumEngellenenlerEkrani() {
   const RENKLER = useRenkler();
@@ -13,6 +14,7 @@ export default function ForumEngellenenlerEkrani() {
   const styles = olusturStyles(RENKLER);
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const geri = useGeri();
   const yenileStore = useModerationStore((s) => s.load);
   const [liste, setListe] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
@@ -46,7 +48,7 @@ export default function ForumEngellenenlerEkrani() {
     <View style={ORTAK_STIL.ekran}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 8 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10} style={styles.geriButon} accessibilityRole="button" accessibilityLabel="Geri">
+        <Pressable onPress={geri} hitSlop={10} style={styles.geriButon} accessibilityRole="button" accessibilityLabel="Geri">
           <Text style={styles.geriMetin}>‹</Text>
         </Pressable>
         <Text style={styles.baslik}>Engellenenler</Text>

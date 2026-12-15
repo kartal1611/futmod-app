@@ -36,7 +36,7 @@ export default function MansetBandi({ slaytlar }) {
   }, [imza, genislik, liste.length]);
 
   const ac = (s) => {
-    if (s.threadId) router.push(`/forum/${s.threadId}`);
+    if (s.threadId) router.push(`/forum/${s.threadId}`, { withAnchor: true });
     else if (s.linkUrl) Linking.openURL(s.linkUrl).catch(() => {});
   };
 

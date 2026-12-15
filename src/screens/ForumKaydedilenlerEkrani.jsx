@@ -7,6 +7,7 @@ import BaslikKarti from '../components/forum/BaslikKarti';
 import NeonParilti from '../components/NeonParilti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
+import { useGeri } from '../hooks/useGeri';
 
 export default function ForumKaydedilenlerEkrani() {
   const RENKLER = useRenkler();
@@ -14,6 +15,7 @@ export default function ForumKaydedilenlerEkrani() {
   const styles = olusturStyles(RENKLER);
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const geri = useGeri();
   const [basliklar, setBasliklar] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
   const [hata, setHata] = useState(null);
@@ -30,7 +32,7 @@ export default function ForumKaydedilenlerEkrani() {
     <View style={ORTAK_STIL.ekran}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 8 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10} style={styles.geriButon} accessibilityRole="button" accessibilityLabel="Geri">
+        <Pressable onPress={geri} hitSlop={10} style={styles.geriButon} accessibilityRole="button" accessibilityLabel="Geri">
           <Text style={styles.geriMetin}>‹</Text>
         </Pressable>
         <Text style={styles.baslik}>Kaydedilenler</Text>

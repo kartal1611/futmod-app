@@ -11,7 +11,7 @@ export default function HaberSatiri({ baslik: b }) {
   const Ikon = KANAL_IKONLARI[b.category] || KANAL_IKONLARI.genel;
   const gorsel = tamGorselUrl(b.imageUrls[0]);
   return (
-    <Pressable onPress={() => router.push(`/forum/${b.id}`)} style={[styles.kart, { backgroundColor: RENKLER.bg2, borderColor: RENKLER.ayrici }]} accessibilityRole="button">
+    <Pressable onPress={() => router.push(`/forum/${b.id}`, { withAnchor: true })} style={[styles.kart, { backgroundColor: RENKLER.bg2, borderColor: RENKLER.ayrici }]} accessibilityRole="button">
       {gorsel ? <Image source={{ uri: gorsel }} style={[styles.gorsel, { backgroundColor: RENKLER.bg3 }]} resizeMode="cover" /> : (
         <View style={[styles.gorsel, styles.bosGorsel, { backgroundColor: RENKLER.bg3 }]}><Ikon renk={RENKLER.vurgu} boyut={36} /></View>
       )}

@@ -10,6 +10,7 @@ import BaslikKarti from '../components/forum/BaslikKarti';
 import NeonParilti from '../components/NeonParilti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
+import { useGeri } from '../hooks/useGeri';
 
 function katilimTarihi(iso) {
   if (!iso) return '';
@@ -22,6 +23,7 @@ export default function ForumKullaniciEkrani() {
   const styles = olusturStyles(RENKLER);
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const geri = useGeri();
   const { id } = useLocalSearchParams();
   const [profil, setProfil] = useState(null);
   const [basliklar, setBasliklar] = useState([]);
@@ -98,7 +100,7 @@ export default function ForumKullaniciEkrani() {
     <View style={ORTAK_STIL.ekran}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 8 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10} style={styles.geriButon} accessibilityRole="button" accessibilityLabel="Geri">
+        <Pressable onPress={geri} hitSlop={10} style={styles.geriButon} accessibilityRole="button" accessibilityLabel="Geri">
           <Text style={styles.geriMetin}>‹</Text>
         </Pressable>
         <Text style={styles.ustBaslik} numberOfLines={1}>{profil?.name || 'Profil'}</Text>

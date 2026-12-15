@@ -9,6 +9,7 @@ import OyuncuKarti from '../components/OyuncuKarti';
 import { api } from '../services/api';
 import { useRenkler, useOrtakStil } from '../constants/theme';
 import { zamanFormatla } from '../constants/forum';
+import { useGeri } from '../hooks/useGeri';
 
 const ONE_CIKAN = 3;
 
@@ -19,6 +20,7 @@ export default function ContentGrupEkrani() {
   const styles = olusturStyles(RENKLER);
   const insets = useSafeAreaInsets();
   const router = useRouter();
+  const geri = useGeri();
   const { key } = useLocalSearchParams();
   const [grup, setGrup] = useState(null);
   const [hata, setHata] = useState(null);
@@ -44,7 +46,7 @@ export default function ContentGrupEkrani() {
     <View style={ORTAK_STIL.ekran}>
       <NeonParilti />
       <View style={[styles.ustBar, { paddingTop: insets.top + 8 }]}>
-        <Pressable onPress={() => router.back()} hitSlop={10} style={styles.geriButon} accessibilityRole="button" accessibilityLabel="Geri">
+        <Pressable onPress={geri} hitSlop={10} style={styles.geriButon} accessibilityRole="button" accessibilityLabel="Geri">
           <Text style={styles.geriMetin}>‹</Text>
         </Pressable>
         <Text style={styles.ustBaslik} numberOfLines={1}>{grup?.title || ''}</Text>
@@ -96,7 +98,7 @@ export default function ContentGrupEkrani() {
           {tumuAcik ? <View style={styles.izgara}>{tumKartlar.map((p) => kart(p, 104))}</View> : null}
 
           <Pressable
-            onPress={() => router.push(`/forum/yeni?kategori=sbc-evo&baslikMetni=${encodeURIComponent(`${grup.title} hakkında ne düşünüyorsunuz?`)}`)}
+            onPress={() => router.push(`/forum/yeni?kategori=sbc-evo&baslikMetni=${encodeURIComponent(`${grup.title} hakkında ne düşünüyorsunuz?`)}`, { withAnchor: true })}
             style={styles.tartisButon}
           >
             <Text style={styles.tartisMetin}>💬 Forumda Tartış</Text>

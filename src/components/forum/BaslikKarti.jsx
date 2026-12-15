@@ -17,7 +17,7 @@ export default function BaslikKarti({ baslik: b, islemler }) {
   const benim = b.userId === benimId;
 
   return (
-    <KesikPanel onPress={() => router.push(`/forum/${b.id}`)} onLongPress={() => menuAc(b)} vurgulu={b.isPinned} parilti={b.isPinned} style={styles.kart}>
+    <KesikPanel onPress={() => router.push(`/forum/${b.id}`, { withAnchor: true })} onLongPress={() => menuAc(b)} vurgulu={b.isPinned} parilti={b.isPinned} style={styles.kart}>
       <View style={styles.ustSatir}>
         <Avatar ad={b.authorName} yetkili={b.isAdmin || b.isModerator} />
         <View style={{ flex: 1 }}>

@@ -124,7 +124,7 @@ export default function ForumEkrani() {
         <View style={styles.logoSatiri}>
           <MarkaLogo />
           <View style={styles.ikonlar}>
-            <Pressable onPress={() => router.push('/forum/ara')} style={styles.ikonButon} accessibilityRole="button" accessibilityLabel="Ara">
+            <Pressable onPress={() => router.push('/forum/ara', { withAnchor: true })} style={styles.ikonButon} accessibilityRole="button" accessibilityLabel="Ara">
               <AraIkonu renk={RENKLER.metin} boyut={25} />
             </Pressable>
             <Pressable onPress={() => router.push('/bildirimler')} style={styles.ikonButon} accessibilityRole="button" accessibilityLabel="Bildirimler">

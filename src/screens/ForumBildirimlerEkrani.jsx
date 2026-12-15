@@ -78,7 +78,7 @@ export default function ForumBildirimlerEkrani() {
           refreshControl={<RefreshControl refreshing={yenileniyor} onRefresh={yenile} tintColor={RENKLER.vurgu} />}
           ListEmptyComponent={<Text style={styles.bos}>{hata || 'Henüz bildirim yok. Yanıtlar, bahsetmeler ve takip ettiklerin burada görünür.'}</Text>}
           renderItem={({ item: b }) => (
-            <Pressable onPress={() => router.push(`/forum/${b.threadId}`)} style={[styles.kart, !b.read && { borderColor: RENKLER.vurgu }]}>
+            <Pressable onPress={() => router.push(`/forum/${b.threadId}`, { withAnchor: true })} style={[styles.kart, !b.read && { borderColor: RENKLER.vurgu }]}>
               <Text style={styles.metin} numberOfLines={2}>
                 <Text style={styles.ad}>{b.actorName}</Text>
                 {TUR_METNI[b.kind] || TUR_METNI.comment}

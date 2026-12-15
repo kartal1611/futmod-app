@@ -60,7 +60,7 @@ export default function ContentEkrani() {
   );
 
   const grupSatiri = (g, guncel) => (
-    <KesikPanel key={g.key} kesik={11} vurgulu={guncel} parilti={guncel} onPress={() => router.push(`/content/${g.key}`)} style={styles.satir}>
+    <KesikPanel key={g.key} kesik={11} vurgulu={guncel} parilti={guncel} onPress={() => router.push(`/content/${g.key}`, { withAnchor: true })} style={styles.satir}>
       <View style={styles.grupIkon}>
         <Text style={styles.grupPuan}>{g.topRating}</Text>
       </View>

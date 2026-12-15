@@ -183,9 +183,9 @@ export default function ProfilEkrani() {
 
       <View style={[ORTAK_STIL.kart, { marginTop: 16, paddingVertical: 4 }]}>
         {[
-          { etiket: 'Profilim ve başlıklarım', onPress: () => router.push(`/forum/kullanici/${user?.id}`) },
-          { etiket: 'Kaydedilenler', onPress: () => router.push('/forum/kaydedilenler') },
-          { etiket: 'Engellenenler', onPress: () => router.push('/forum/engellenenler') },
+          { etiket: 'Profilim ve başlıklarım', onPress: () => router.push(`/forum/kullanici/${user?.id}`, { withAnchor: true }) },
+          { etiket: 'Kaydedilenler', onPress: () => router.push('/forum/kaydedilenler', { withAnchor: true }) },
+          { etiket: 'Engellenenler', onPress: () => router.push('/forum/engellenenler', { withAnchor: true }) },
           { etiket: 'Destek (E-posta)', onPress: () => Linking.openURL(`mailto:${DESTEK_EPOSTA}?subject=${encodeURIComponent('FutMod Destek')}`) },
           { etiket: 'Kullanım Şartları', onPress: () => Linking.openURL(KURALLAR_URL) },
           { etiket: 'Gizlilik Politikası', onPress: () => Linking.openURL(GIZLILIK_URL) },

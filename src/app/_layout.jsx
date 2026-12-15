@@ -113,7 +113,7 @@ export default function RootLayout() {
   // Tapping a "forum" (new reply) notification opens that thread directly.
   const bildirimYonlendir = (data) => {
     if (data?.type === 'forum' && data.threadId) {
-      router.push(`/forum/${data.threadId}`);
+      router.push(`/forum/${data.threadId}`, { withAnchor: true });
     } else if (data?.type === 'sbc') {
       router.push('/content');
     }

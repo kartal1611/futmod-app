@@ -154,7 +154,7 @@ export default function AnaSayfaEkrani() {
             {guncelListe.map((b, i) => {
               const Ikon = KANAL_IKONLARI[b.category] || KANAL_IKONLARI.genel;
               return (
-                <Pressable key={b.id} onPress={() => router.push(`/forum/${b.id}`)} style={[styles.listeSatir, i > 0 && styles.ayrac]} accessibilityRole="button">
+                <Pressable key={b.id} onPress={() => router.push(`/forum/${b.id}`, { withAnchor: true })} style={[styles.listeSatir, i > 0 && styles.ayrac]} accessibilityRole="button">
                   {b.isPinned ? <Text style={styles.igne}>📌</Text> : <Ikon renk={RENKLER.metinIkincil} boyut={20} />}
                   <Text style={styles.listeMetin} numberOfLines={1}>{b.title}</Text>
                   <Text style={styles.listeSayi}>💬 {b.commentCount}</Text>
@@ -170,7 +170,7 @@ export default function AnaSayfaEkrani() {
           {bolumBasligi(YildizIkonu, 'Öne Çıkan İçerikler', () => router.navigate('/content'))}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ marginHorizontal: -16 }} contentContainerStyle={{ gap: 10, paddingHorizontal: 16 }}>
             {oneCikan.map((g) => (
-              <Pressable key={g.key} onPress={() => router.push(`/content/${g.key}`)} accessibilityRole="button" accessibilityLabel={g.title}>
+              <Pressable key={g.key} onPress={() => router.push(`/content/${g.key}`, { withAnchor: true })} accessibilityRole="button" accessibilityLabel={g.title}>
                 <LinearGradient colors={[`${RENKLER.vurgu}66`, RENKLER.bg2]} start={{ x: 1, y: 0 }} end={{ x: 0.2, y: 1 }} style={styles.icerik}>
                   <Text style={styles.icerikPuan}>{g.topRating}</Text>
                   <View>
@@ -187,7 +187,7 @@ export default function AnaSayfaEkrani() {
       <View style={[styles.bolumSatir, { marginBottom: 2 }]}>
         <KANAL_IKONLARI.genel renk={RENKLER.vurgu} boyut={23} />
         <Text style={styles.bolumAd}>Topluluk Akışı</Text>
-        <Pressable onPress={() => router.push('/forum/yeni')} style={styles.yeni} accessibilityRole="button">
+        <Pressable onPress={() => router.push('/forum/yeni', { withAnchor: true })} style={styles.yeni} accessibilityRole="button">
           <Text style={styles.yeniMetin}>+ Yeni Konu Aç</Text>
         </Pressable>
       </View>
@@ -202,7 +202,7 @@ export default function AnaSayfaEkrani() {
           <MenuIkonu renk={RENKLER.metin} boyut={27} />
         </Pressable>
         <View style={{ flex: 1 }}><MarkaLogo /></View>
-        <Pressable onPress={() => router.push('/forum/ara')} style={styles.ikonButon} accessibilityRole="button" accessibilityLabel="Ara">
+        <Pressable onPress={() => router.push('/forum/ara', { withAnchor: true })} style={styles.ikonButon} accessibilityRole="button" accessibilityLabel="Ara">
           <AraIkonu renk={RENKLER.metin} boyut={25} />
         </Pressable>
         <Pressable onPress={() => router.navigate('/bildirimler')} style={styles.ikonButon} accessibilityRole="button" accessibilityLabel="Bildirimler">

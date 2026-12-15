@@ -11,6 +11,7 @@ import PaylasButonu from '../components/share/PaylasButonu';
 import PaylasAkisiModal from '../components/share/PaylasAkisiModal';
 import PaylasimKarti from '../components/share/PaylasimKarti';
 import NeonParilti from '../components/NeonParilti';
+import { useGeri } from '../hooks/useGeri';
 
 const KATEGORI_ETIKET = { pace: 'HIZ', shooting: 'ŞUT', passing: 'PAS', dribbling: 'DRİBLİNG', defending: 'DEFANS', physical: 'FİZİK' };
 const ALT_ETIKET = {
@@ -48,6 +49,7 @@ export default function OyuncuDetayEkrani() {
   const ORTAK_STIL = useOrtakStil();
   const styles = olusturStyles(RENKLER);
   const router = useRouter();
+  const geri = useGeri();
   const insets = useSafeAreaInsets();
   const { futggId, src } = useLocalSearchParams();
   const [player, setPlayer] = useState(null);
@@ -338,7 +340,7 @@ function UstBar({ router, baslik, insets, sagIcerik }) {
   const styles = olusturStyles(RENKLER);
   return (
     <View style={[styles.ustBar, { paddingTop: insets.top + 12 }]}>
-      <Pressable onPress={() => router.back()} hitSlop={10}>
+      <Pressable onPress={geri} hitSlop={10}>
         <Text style={styles.geriOk}>‹</Text>
       </Pressable>
       <Text style={styles.baslik} numberOfLines={1}>{baslik}</Text>
