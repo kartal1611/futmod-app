@@ -49,7 +49,6 @@ export default function OyuncuDetayEkrani() {
   const ORTAK_STIL = useOrtakStil();
   const styles = olusturStyles(RENKLER);
   const router = useRouter();
-  const geri = useGeri();
   const insets = useSafeAreaInsets();
   const { futggId, src } = useLocalSearchParams();
   const [player, setPlayer] = useState(null);
@@ -109,7 +108,7 @@ export default function OyuncuDetayEkrani() {
   if (error || !player) {
     return (
       <View style={ORTAK_STIL.ekran}>
-        <UstBar router={router} baslik="Oyuncu" insets={insets} />
+        <UstBar baslik="Oyuncu" insets={insets} />
         <Text style={styles.bos}>{error || 'Oyuncu bulunamadı.'}</Text>
       </View>
     );
@@ -123,7 +122,6 @@ export default function OyuncuDetayEkrani() {
       <NeonParilti />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 40 }}>
       <UstBar
-        router={router}
         baslik={d.name || player.name}
         insets={insets}
         sagIcerik={<PaylasButonu onPress={paylasAkisi.ac} calisiyor={paylasAkisi.yukleniyor} />}
@@ -335,8 +333,9 @@ export default function OyuncuDetayEkrani() {
   );
 }
 
-function UstBar({ router, baslik, insets, sagIcerik }) {
+function UstBar({ baslik, insets, sagIcerik }) {
   const RENKLER = useRenkler();
+  const geri = useGeri();
   const styles = olusturStyles(RENKLER);
   return (
     <View style={[styles.ustBar, { paddingTop: insets.top + 12 }]}>
