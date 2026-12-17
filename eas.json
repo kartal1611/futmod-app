@@ -14,7 +14,8 @@
       "autoIncrement": true,
       "env": {
         "EXPO_PUBLIC_API_URL": "https://fc26.efendiler.net/torunfc/api"
-      }
+      },
+      "channel": "production"
     }
   },
   "submit": {
